@@ -1,6 +1,6 @@
 [![高金泽 · 华中科技大学 · 三维感知与多模态学习](assets/street.png)](https://jasongao1010.github.io/)
 
-[**个人网站**](https://jasongao1010.github.io/)　·　[**交互实验**](https://jasongao1010.github.io/transfer/)　·　[**English**](https://github.com/JasonGao1010)　·　[邮箱](mailto:u202315082@hust.edu.cn)
+[**个人网站**](https://jasongao1010.github.io/)　·　[**研究笔记**](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)　·　[**English**](https://github.com/JasonGao1010)　·　[邮箱](mailto:u202315082@hust.edu.cn)
 
 我是**高金泽**，华中科技大学人工智能与自动化学院自动化专业（卓越工程师计划）2027 届本科生，在马杰老师指导下开展自动驾驶与机器人三维感知研究，目前在上海。
 
@@ -8,29 +8,33 @@
 
 ## 第一作者研究
 
-### [SERVE · 如何发现训练时没见过的道路障碍物？](https://jasongao1010.github.io/#serve)
+### [SERVE：如何识别被模型当成汽车的未知障碍物？](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)
 
 **高金泽**、马杰　·　投稿 ICLR 2027
 
-我用正常驾驶场景的激光雷达点云构建特征记忆库。面对新的点云，SERVE 结合多尺度语义上下文与局部几何，判断每个点与记忆库中已有特征的匹配是否可信，从而分割出未知障碍物。
+<a href="https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md"><img align="left" width="28%" src="assets/serve-query.png" alt="STU 路面障碍物及被判为汽车的激光雷达回波"></a>
 
-在 **Spotting the Unexpected（STU）隐藏测试集**上，SERVE 的平均精度（AP）比 LIDO 高 **8.78 个百分点**。在同为 95% 召回率的条件下，误报率相对降低 **75.6%**。
+路中央有一个小障碍物。语义分割网络把其中一个激光雷达回波判成了“汽车”，它在正常点云记忆库里也找到了相似的特征。怎样才能发现异常？
 
-[![STU 隐藏测试集上，AP 从 14.99% 升至 23.77%，95% 召回率下的误报率从 34.29% 降至 8.37%。](assets/stu.svg)](https://jasongao1010.github.io/#serve)
+我关注的是**这个点具体匹配到了哪些正常样本**。SERVE 用周围点的语义和空间分布预测可能匹配到的参考项，再检查实际检索到的四个参考项是否符合预期。固定检索结果、替换邻域信息，就能检验模型对局部上下文的依赖。
 
-### [多模态 3D 目标检测 · 测试场景能否跨模型复用？](https://github.com/JasonGao1010/stress-set-transfer)
+[方法与对照实验](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)　[误报与漏检分析](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md#where-the-two-signals-disagree)
+
+<br clear="left">
+
+### [多模态 3D 目标检测：为什么测试场景重合更多，发现的漏检却更少？](https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures)
 
 **高金泽**、马杰　·　投稿 AAAI 2027
 
-如果预算只够重测 50 个场景中的 10 个，直接沿用旧模型最容易出错的 10 个场景，能发现新模型的多少问题？
+<a href="https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures"><img align="left" width="28%" src="assets/nu0332.png" alt="nuScenes 场景 0332，偏航角偏移 1° 后的 BEVFusion 检测结果"></a>
 
-我在 nuScenes 上模拟了 12 种相机与激光雷达外参偏差，对比 BEVFusion、SparseFusion 和 DeepInteraction。在 20% 的测试预算下，与目标模型自身最优选集相比，按场景重合度挑选复用集产生的平均测试效用差距中，**87.6%–96.3%** 来自候选场景覆盖不足。
+以 SparseFusion 为测试对象，在偏航角偏移 +1° 时，DeepInteraction 选中了它最难的十个场景中的八个，BEVFusion 只选中七个。实际重测时，后者却多发现了八次漏检。
 
-[![用 BEVFusion 选出的 10 个场景测试 SparseFusion，Z 轴偏差分别为负、正 10 厘米时，测试效率为 57.4% 和 85.4%。](assets/shifts.svg)](https://jasongao1010.github.io/transfer/)
+我把**场景是否重合**和**场景能暴露多少漏检**分开衡量。逐个检查两组各自独有的三个场景，就能找到结论反转的原因。仓库中附有原始统计记录和可直接运行的复核代码。
 
-图中用 BEVFusion 选场景，测试 SparseFusion。测试效率是复用场景捕获的漏检数，除以直接为 SparseFusion 选择最优 10 个场景所能捕获的漏检数。
+[逐场景分析](https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures)　[代码与数据](https://github.com/JasonGao1010/stress-set-transfer)　[复现指南](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
 
-[**切换模型与标定偏差，查看全部 216 组结果 →**](https://jasongao1010.github.io/transfer/)　[代码与数据](https://github.com/JasonGao1010/stress-set-transfer)　[复现指南](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
+<br clear="left">
 
 ## 项目经历
 

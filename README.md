@@ -1,32 +1,40 @@
 [![Jinze Gao · 高金泽 — 3D Perception and Multimodal Learning at Huazhong University of Science and Technology](assets/street.png)](https://jasongao1010.github.io/)
 
-[**Research website**](https://jasongao1010.github.io/)　·　[**Interactive experiment**](https://jasongao1010.github.io/transfer/)　·　[**中文主页**](https://github.com/JasonGao1010/JasonGao1010/blob/main/README.zh-CN.md)　·　[Email](mailto:u202315082@hust.edu.cn)
+[**Research website**](https://jasongao1010.github.io/)　·　[**Research notes**](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)　·　[**中文主页**](https://github.com/JasonGao1010/JasonGao1010/blob/main/README.zh-CN.md)　·　[Email](mailto:u202315082@hust.edu.cn)
 
 I’m **Jinze Gao**, an undergraduate in Automation at **Huazhong University of Science and Technology** (Class of 2027). I work with Prof. Jie Ma on 3D perception for autonomous driving and robotics.
 
 I started by aligning four fisheye cameras on a vehicle. That led me to ask how a small error in sensor geometry changes what a detector sees, and how we can catch those failures before deployment.
 
-## First-author research
+## Selected manuscripts
 
-### [SERVE · Detecting unfamiliar obstacles with LiDAR](https://jasongao1010.github.io/#serve)
+### [SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)
 
 **Jinze Gao** and Jie Ma &ensp;·&ensp; Submitted to ICLR 2027
 
-How can a vehicle flag an obstacle it has never seen? I built a memory bank from normal LiDAR scans. SERVE checks each point’s match against local geometry and semantic context at multiple scales.
+<a href="https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md"><img align="left" width="28%" src="assets/serve-query.png" alt="An STU obstacle labeled car by the segmentation network."></a>
 
-On the **Spotting the Unexpected** hidden test set, SERVE gained **8.78 percentage points** in average precision over LIDO and reduced the false positive rate by **75.6%** at the same 95% recall.
+A small obstacle lies in the road. The network calls it a **car**. Its LiDAR features retrieve four entries from a memory of normal scans. What gives it away?
 
-[![STU hidden test. Average precision rose from 14.99% to 23.77%. False positive rate at 95% recall fell from 34.29% to 8.37%.](assets/stu.svg)](https://jasongao1010.github.io/#serve)
+I use the **identities of the retrieved references**. SERVE asks whether a model of the surrounding surfaces would predict those same matches. Swapping neighborhoods while keeping the matches fixed lets us test how much the detector relies on context.
 
-### [Can one 3D detector’s hardest scenes test another?](https://github.com/JasonGao1010/stress-set-transfer)
+[Read the method and ablation](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md) · [See where it fails](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md#where-the-two-signals-disagree)
+
+<br clear="left">
+
+### [When Does a Model-Mined Stress Set Transfer? A Utility- and Reference-Aware Audit in 3D Detection](https://github.com/JasonGao1010/stress-set-transfer)
 
 **Jinze Gao** and Jie Ma &ensp;·&ensp; Submitted to AAAI 2027
 
-I tested **BEVFusion, SparseFusion and DeepInteraction** under 12 camera–LiDAR calibration shifts on nuScenes. When choosing by scene overlap at a 20% testing budget, missing scenes in the candidate sets accounted for **87.6–96.3%** of the mean gap to the best target-specific selection.
+<a href="https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures"><img align="left" width="28%" src="assets/nu0332.png" alt="BEVFusion detections on nuScenes scene 0332 under a one-degree yaw shift."></a>
 
-[![Efficiency when BEVFusion selects ten scenes to test SparseFusion. Opposite 10 cm shifts on the Z axis yield 57.4% and 85.4% of the best possible coverage.](assets/shifts.svg)](https://jasongao1010.github.io/transfer/)
+Which driving scenes should we replay after a detector update? Under a one-degree yaw error, DeepInteraction recovered **eight** of SparseFusion’s ten hardest scenes. BEVFusion recovered **seven**, yet exposed more missed detections.
 
-Here, efficiency measures how many lost detections the reused scenes capture compared with the best ten scenes for SparseFusion. [**Try all 216 comparisons →**](https://jasongao1010.github.io/transfer/) &ensp; [Code & data](https://github.com/JasonGao1010/stress-set-transfer) &ensp; [Reproduce](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
+I separated **scene overlap** from **failure coverage** and traced the difference to three scenes in each list. You can reproduce the reversal from the released records with Python’s standard library.
+
+[Work through the example](https://github.com/JasonGao1010/stress-set-transfer#when-more-overlap-catches-fewer-failures) · [Code and data](https://github.com/JasonGao1010/stress-set-transfer) · [Reproduction guide](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
+
+<br clear="left">
 
 ## From calibration to tracking
 

@@ -34,3 +34,10 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
+
+## Manuscript figures
+
+- `serve-query.png`, `serve-cases.png` and `serve-miss.png` reproduce panels from Figures 1, 4 and 5 of Gao and Ma, *SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation*. Sensor data from Spotting the Unexpected (Nekrasov et al., 2025).
+- `nu0332.png` shows the BEVFusion +1° yaw example from [the qualitative comparison](https://github.com/JasonGao1010/stress-set-transfer/blob/main/assets/qualitative.pdf). Image from nuScenes (Caesar et al., CVPR 2020). [Dataset terms](https://www.nuscenes.org/terms-of-use).
+
+Sensor data and imagery remain subject to the respective dataset terms.
