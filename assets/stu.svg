@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="166" viewBox="0 0 900 166" font-family="Segoe UI,Arial,sans-serif" fill="#142e39">
+<rect width="900" height="166" fill="#f6f8f7" rx="10"/>
+<rect x="449" y="24.00" width="1.00" height="118.00" fill="#cddad8"/>
+<text x="28" y="42" fill="#142e39" text-anchor="start" font-weight="600" font-size="21">Average precision ↑</text>
+<text x="28" y="86" fill="#48616e" text-anchor="start" font-weight="600" font-size="17">LIDO</text>
+<rect x="104" y="72.00" width="232.00" height="15.00" fill="#e1e9e8"/>
+<rect x="104" y="72.00" width="86.94" height="15.00" fill="#8097a6"/>
+<text x="420" y="86" fill="#142e39" text-anchor="end" font-weight="600" font-size="19">14.99%</text>
+<text x="28" y="124" fill="#08796e" text-anchor="start" font-weight="600" font-size="17">SERVE</text>
+<rect x="104" y="110.00" width="232.00" height="15.00" fill="#e1e9e8"/>
+<rect x="104" y="110.00" width="137.87" height="15.00" fill="#08796e"/>
+<text x="420" y="124" fill="#08796e" text-anchor="end" font-weight="600" font-size="19">23.77%</text>
+<text x="478" y="42" fill="#142e39" text-anchor="start" font-weight="600" font-size="21">False positive rate at 95% recall ↓</text>
+<text x="478" y="86" fill="#48616e" text-anchor="start" font-weight="600" font-size="17">LIDO</text>
+<rect x="554" y="72.00" width="232.00" height="15.00" fill="#e1e9e8"/>
+<rect x="554" y="72.00" width="198.88" height="15.00" fill="#8097a6"/>
+<text x="870" y="86" fill="#142e39" text-anchor="end" font-weight="600" font-size="19">34.29%</text>
+<text x="478" y="124" fill="#08796e" text-anchor="start" font-weight="600" font-size="17">SERVE</text>
+<rect x="554" y="110.00" width="232.00" height="15.00" fill="#e1e9e8"/>
+<rect x="554" y="110.00" width="48.55" height="15.00" fill="#08796e"/>
+<text x="870" y="124" fill="#08796e" text-anchor="end" font-weight="600" font-size="19">8.37%</text>
+</svg>

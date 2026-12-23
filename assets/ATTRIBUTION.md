@@ -1,6 +1,6 @@
 # Figure design references
 
-The SERVE method diagram (`serve.png`) is reproduced from [SERVE](https://github.com/JasonGao1010/SERVE). Layer stacks, tensor
+The SERVE method diagram (`serve.png`) is reproduced from the original SERVE project. Layer stacks, tensor
 grids and attention blocks follow the conventions illustrated by ML Visuals.
 The layout and network connections are specific to the current model.
 The input point cloud is the original STU training scan

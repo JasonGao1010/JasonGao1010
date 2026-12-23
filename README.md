@@ -1,49 +1,45 @@
-<p align="center">
-  <img src="assets/research.png" alt="Jinze Gao — 3D perception and multimodal learning. A geometric illustration of measurements, scene structure, and temporal context." width="100%">
-</p>
+[![Jinze Gao · 高金泽 — 3D Perception and Multimodal Learning at Huazhong University of Science and Technology](assets/street.png)](https://jasongao1010.github.io/)
 
-I am an undergraduate researcher in Automation at **Huazhong University of Science and Technology**, working with Prof. Jie Ma. I study how sensor geometry, physical measurements, and learned representations support 3D scene understanding.
+[**Research website**](https://jasongao1010.github.io/)　·　[**Interactive experiment**](https://jasongao1010.github.io/transfer/)　·　[**中文主页**](https://github.com/JasonGao1010/JasonGao1010/blob/main/README.zh-CN.md)　·　[Email](mailto:u202315082@hust.edu.cn)
 
-My research spans LiDAR semantic segmentation, unknown-object detection, cross-model evaluation, and sensor calibration. I am also interested in persistent scene representations and future prediction for autonomous and embodied systems.
+I’m **Jinze Gao**, an undergraduate in Automation at **Huazhong University of Science and Technology** (Class of 2027). I work with Prof. Jie Ma on 3D perception for autonomous driving and robotics.
 
-[**Website**](https://jasongao1010.github.io/) · [**Email**](mailto:u202315082@hust.edu.cn)
+I started by aligning four fisheye cameras on a vehicle. That led me to ask how a small error in sensor geometry changes what a detector sees, and how we can catch those failures before deployment.
 
-## Selected research
+## First-author research
 
-### [SERVE](https://github.com/JasonGao1010/SERVE)
-**Semantic Evidence from Return Verification for LiDAR Segmentation**
+### [SERVE · Detecting unfamiliar obstacles with LiDAR](https://jasongao1010.github.io/#serve)
 
-A familiar semantic label should explain both a point's features and its measured range. SERVE combines feature support with a class-conditioned range distribution to study semantic segmentation and unknown-object detection in a single LiDAR scan. The range predictor excludes the target angular cell, so its prediction comes from surrounding measurements.
+**Jinze Gao** and Jie Ma &ensp;·&ensp; Submitted to ICLR 2027
 
-<a href="https://github.com/JasonGao1010/SERVE"><img src="assets/serve.png" alt="SERVE method: point features and a target-excluded range predictor provide evidence for a shared semantic class." width="100%"></a>
+How can a vehicle flag an obstacle it has never seen? I built a memory bank from normal LiDAR scans. SERVE checks each point’s match against local geometry and semantic context at multiple scales.
 
-The method uses a three-component Student-t range model. Its training protocol uses **28,130 nuScenes scans** and **449 normal STU scans** for adaptation. The repository presents the method and a compact implementation of its core evidence computation.
+On the **Spotting the Unexpected** hidden test set, SERVE gained **8.78 percentage points** in average precision over LIDO and reduced the false positive rate by **75.6%** at the same 95% recall.
 
-[Method overview](https://github.com/JasonGao1010/SERVE) · [Selected code](https://github.com/JasonGao1010/SERVE/blob/main/evidence.py)
+[![STU hidden test. Average precision rose from 14.99% to 23.77%. False positive rate at 95% recall fell from 34.29% to 8.37%.](assets/stu.svg)](https://jasongao1010.github.io/#serve)
 
-### [When does a model-mined stress set transfer?](https://github.com/JasonGao1010/stress-set-transfer)
-**Utility- and reference-aware evaluation in 3D detection**
+### [Can one 3D detector’s hardest scenes test another?](https://github.com/JasonGao1010/stress-set-transfer)
 
-Hard scenes selected by one detector can expose different weaknesses in another. This study separates scene overlap, target-loss coverage, and fixed-budget utility across **BEVFusion, SparseFusion, and DeepInteraction**, using **2,007 nuScenes keyframes under 12 calibration perturbations** and a **725-keyframe follow-up** from separate recording logs.
+**Jinze Gao** and Jie Ma &ensp;·&ensp; Submitted to AAAI 2027
 
-<a href="https://github.com/JasonGao1010/stress-set-transfer"><img src="assets/transfer-method.png" alt="Method overview: evaluate source and target detectors on matched scenes, select hard scenes using the source, and measure scene overlap, target-loss coverage, and utility at a fixed scene budget." width="100%"></a>
+I tested **BEVFusion, SparseFusion and DeepInteraction** under 12 camera–LiDAR calibration shifts on nuScenes. When choosing by scene overlap at a 20% testing budget, missing scenes in the candidate sets accounted for **87.6–96.3%** of the mean gap to the best target-specific selection.
 
-At a **20% scene budget**, selecting between two source sets by raw scene overlap left a gap to the best target-specific selection. Missing target-relevant candidates accounted for **87.6–96.3%** of that mean utility gap across three loss definitions and both evaluation partitions. The repository connects this result to the analysis code and experimental protocol.
+[![Efficiency when BEVFusion selects ten scenes to test SparseFusion. Opposite 10 cm shifts on the Z axis yield 57.4% and 85.4% of the best possible coverage.](assets/shifts.svg)](https://jasongao1010.github.io/transfer/)
 
-[Study and results](https://github.com/JasonGao1010/stress-set-transfer) · [Reproduction](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
+Here, efficiency measures how many lost detections the reused scenes capture compared with the best ten scenes for SparseFusion. [**Try all 216 comparisons →**](https://jasongao1010.github.io/transfer/) &ensp; [Code & data](https://github.com/JasonGao1010/stress-set-transfer) &ensp; [Reproduce](https://github.com/JasonGao1010/stress-set-transfer/blob/main/REPRODUCE.md)
 
-### Sensor geometry and calibration
+## From calibration to tracking
 
-In the Dongfeng–HUST vehicle-perception project, I investigated multi-fisheye and camera–LiDAR calibration, including explicit fisheye projection, observability checks, and joint SE(3) refinement. On a **four-camera synthetic benchmark with 3% corrupted correspondences**, robust refinement reduced median reprojection error from **7.469 to 0.411 pixels**.
+- **[Surround-view calibration](https://jasongao1010.github.io/#calibration) · Dongfeng Motor × HUST** — I refined feature matches across four 200° fisheye cameras. Two stages of bundle adjustment reduced RMS reprojection error from **3.254 to 2.762 px** on vehicle data.
+- **[Online calibration for BEV lane detection](https://jasongao1010.github.io/#lane)** — My policy blocked **23 of 24 harmful updates** and accepted 77 of 300 candidate updates in OpenLane trials with PersFormer.
+- **[Small drone tracking](https://jasongao1010.github.io/#tracking)** — I combined tiled YOLOv8n detection, motion prediction and local searches to recover tracks after missed detections.
 
-[Project overview](https://jasongao1010.github.io/#calibration)
+## Engineering experience
 
-## Research direction
+**Lingang Laboratory** &ensp;·&ensp; Apr–Jun 2026<br>
+I helped develop a 128-channel Intan RHX signal pipeline. We verified data parsing, channel mapping and control transitions with simulations, device trials and 59 automated tests.
 
-I am interested in how a scene representation can retain useful information through motion and occlusion, use new measurements to revise its geometric and semantic content, and predict what a sensor will observe next. This connects my work on measurement evidence and calibration with longer-term questions in spatiotemporal perception.
+**PhiGent Robotics** &ensp;·&ensp; Jul–Aug 2025<br>
+I wrote C++ unit tests for automated parking, from Hybrid A* path search to model predictive control. Test scope grew from about 5,000 to 25,000 executable lines.
 
-## Background
-
-**B.Eng. in Automation, HUST** · Expected June 2027  
-**Research:** Prof. Jie Ma's group · 3D perception and sensor geometry  
-**Engineering experience:** PhiGent Robotics · Planning and control software; Lingang Laboratory · Multichannel signal processing
+[Research interests](https://jasongao1010.github.io/#direction) &ensp;·&ensp; [Education & experience](https://jasongao1010.github.io/#background) &ensp;·&ensp; [u202315082@hust.edu.cn](mailto:u202315082@hust.edu.cn)
