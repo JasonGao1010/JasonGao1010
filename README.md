@@ -2,12 +2,14 @@
 
 The blue point lies at a depth boundary. Can 33 neighboring LiDAR returns predict its range?
 
+<p>
 <a href="https://github.com/JasonGao1010/Range-Verification/blob/main/results.md#one-scan-two-held-out-returns">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/JasonGao1010/Range-Verification/1c7118b1ec955fe84e2c41852d735970b9b11a63/figures/neighborhood-dark.png">
   <img src="https://raw.githubusercontent.com/JasonGao1010/Range-Verification/1c7118b1ec955fe84e2c41852d735970b9b11a63/figures/neighborhood.png" alt="A blue marker locates the withheld LiDAR return at the edge of a surface in STU sequence 206, frame 224.">
 </picture>
 </a>
+</p>
 
 [Repository](https://github.com/JasonGao1010/Range-Verification)　·　[Inspect the scan](https://github.com/JasonGao1010/Range-Verification/blob/main/results.md#one-scan-two-held-out-returns)　·　[Run the example](https://github.com/JasonGao1010/Range-Verification#cpu-example)
 
