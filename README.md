@@ -1,3 +1,19 @@
+## SERVE
+
+A distance score misses both road obstacles. Why does LiDAR context reveal just one?
+
+[![Two STU scans with obstacles outlined in blue. SERVE recovers the left obstacle and misses the right one.](https://raw.githubusercontent.com/JasonGao1010/SERVE/main/assets/miss.png)](https://github.com/JasonGao1010/SERVE/blob/main/results.md#a-recovered-obstacle-and-a-miss)
+
+[Repository](https://github.com/JasonGao1010/SERVE)　·　[Method figure](https://github.com/JasonGao1010/SERVE/blob/main/assets/method.png)　·　[Trace one prediction](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)
+
+## Stress-Transfer
+
+A 1° yaw error shifts the box around the pedestrian. Does the same scene challenge other 3D detectors?
+
+[![BEVFusion on nuScenes scene 0332. The blue and orange boxes show the same view before and after a one-degree camera yaw shift.](https://raw.githubusercontent.com/JasonGao1010/Stress-Transfer/main/assets/scene.png)](https://jasongao1010.github.io/transfer/)
+
+[Repository](https://github.com/JasonGao1010/Stress-Transfer)　·　[Explore the experiment](https://jasongao1010.github.io/transfer/)　·　[Reproduce the comparison](https://github.com/JasonGao1010/Stress-Transfer/blob/main/results.md#when-more-overlap-catches-fewer-failures)
+
 ## Range-Verification
 
 The blue point lies at a depth boundary. Can 33 neighboring LiDAR returns predict its range?
@@ -13,10 +29,14 @@ The blue point lies at a depth boundary. Can 33 neighboring LiDAR returns predic
 
 [Repository](https://github.com/JasonGao1010/Range-Verification)　·　[Inspect the scan](https://github.com/JasonGao1010/Range-Verification/blob/main/results.md#one-scan-two-held-out-returns)　·　[Run the example](https://github.com/JasonGao1010/Range-Verification#cpu-example)
 
-## Stress-Transfer
+## Camera–LiDAR calibration
 
-A 1° yaw error shifts the box around the pedestrian. Does the same scene challenge other 3D detectors?
+[**Calib-Trigger**](https://github.com/JasonGao1010/Calib-Trigger)　Use recent nuScenes observations to decide when to recalibrate.
 
-[![BEVFusion on nuScenes scene 0332. The blue and orange boxes show the same view before and after a one-degree camera yaw shift.](https://raw.githubusercontent.com/JasonGao1010/Stress-Transfer/main/assets/scene.png)](https://jasongao1010.github.io/transfer/)
+[**Calib-Guard**](https://github.com/JasonGao1010/Calib-Guard)　Compare a proposed transform with the current one before updating.
 
-[Repository](https://github.com/JasonGao1010/Stress-Transfer)　·　[Explore the experiment](https://jasongao1010.github.io/transfer/)　·　[Reproduce the comparison](https://github.com/JasonGao1010/Stress-Transfer/blob/main/results.md#when-more-overlap-catches-fewer-failures)
+## Tracking and signal processing
+
+[**Drone-Track**](https://github.com/JasonGao1010/Drone-Track)　Track small drones and compare center distance with box overlap.
+
+[**RHX-Control**](https://github.com/JasonGao1010/RHX-Control)　Track spectral power against individual baselines across 128 channels.

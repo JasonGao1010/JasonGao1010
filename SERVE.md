@@ -3,7 +3,7 @@
 **SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation**<br>
 **Jinze Gao** and Jie Ma
 
-[Research overview](https://jasongao1010.github.io/#serve) · [Profile](https://github.com/JasonGao1010)
+[Source code](https://github.com/JasonGao1010/SERVE) · [Method figure](https://github.com/JasonGao1010/SERVE/blob/main/assets/method.png) · [Research overview](https://jasongao1010.github.io/#serve) · [Profile](https://github.com/JasonGao1010)
 
 <p align="center"><img src="assets/serve-query.png" width="440" alt="A point on an obstacle in a traffic lane is classified as car. The camera and LiDAR views mark the same return."></p>
 
