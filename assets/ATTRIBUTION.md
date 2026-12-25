@@ -1,43 +1,8 @@
-# Figure design references
+# Figures
 
-The SERVE method diagram (`serve.png`) is reproduced from the original SERVE project. Layer stacks, tensor
-grids and attention blocks follow the conventions illustrated by ML Visuals.
-The layout and network connections are specific to the current model.
-The input point cloud is the original STU training scan
-`train/206/velodyne/000224.bin`, the middle frame of the 449-scan sequence.
-The display retains all measured points within 2.5–35 m range and -3–8 m
-height, without label filtering, interpolation, or model inference. Colors
-represent height. Density curves remain schematic.
+The two project previews link to their original repositories.
 
-Reference: https://github.com/dair-ai/ml-visuals
-Transformer example: https://github.com/dair-ai/ml-visuals/blob/master/2.png
-License: https://github.com/dair-ai/ml-visuals/blob/master/LICENSE
+- [Range-Verification](https://github.com/JasonGao1010/Range-Verification/blob/main/figures/ATTRIBUTION.md) renders a measured scan from STU training sequence 206, frame 224.
+- [Stress-Transfer](https://github.com/JasonGao1010/Stress-Transfer/blob/main/assets/qualitative.pdf) shows BEVFusion detections in nuScenes scene 0332 with and without a one-degree yaw perturbation. See the [nuScenes terms](https://www.nuscenes.org/terms-of-use).
 
-## MIT License
-
-Copyright (c) 2020 dair.ai
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-## Manuscript figures
-
-- `serve-query.png`, `serve-cases.png` and `serve-miss.png` reproduce panels from Figures 1, 4 and 5 of Gao and Ma, *SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation*. Sensor data from Spotting the Unexpected (Nekrasov et al., 2025).
-- `nu0332.png` shows the BEVFusion +1° yaw example from [the qualitative comparison](https://github.com/JasonGao1010/stress-set-transfer/blob/main/assets/qualitative.pdf). Image from nuScenes (Caesar et al., CVPR 2020). [Dataset terms](https://www.nuscenes.org/terms-of-use).
-
-Sensor data and imagery remain subject to the respective dataset terms.
+The [SERVE research note](../SERVE.md) uses Figures 1, 4 and 5 from the manuscript by Jinze Gao and Jie Ma. Sensor data come from [Spotting the Unexpected](https://github.com/kumuji/stu_dataset) by Nekrasov et al.

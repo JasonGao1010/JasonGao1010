@@ -1,9 +1,9 @@
 # When a road obstacle looks like a car
 
 **SERVE: Semantic Evidence from Return Verification for LiDAR Segmentation**<br>
-**Jinze Gao** and Jie Ma · Huazhong University of Science and Technology · Submitted to ICLR 2027
+**Jinze Gao** and Jie Ma
 
-[Research overview](https://jasongao1010.github.io/#serve) · [中文简介](README.zh-CN.md) · [Profile](https://github.com/JasonGao1010)
+[Research overview](https://jasongao1010.github.io/#serve) · [Profile](https://github.com/JasonGao1010)
 
 <p align="center"><img src="assets/serve-query.png" width="440" alt="A point on an obstacle in a traffic lane is classified as car. The camera and LiDAR views mark the same return."></p>
 
@@ -17,10 +17,10 @@ Imagine two points with equally close matches in a memory of normal scans. One r
 
 I use a frozen LitePT encoder to retrieve four distinct memory entries for each query. Call this fixed set $J_i$. On normal scans, the identities of the retrieved entries become training targets for a second predictor. Its inputs include the point’s range and the semantics and occupancy of neighboring cells at **0.75 m** and **2.25 m**. The center cell is excluded from those neighborhood averages.
 
-For the same four entries, I compare two sums of probability:
+The verifier compares how much probability each distribution assigns to the same four entries.
 
 $$
-c_i = \\log \\frac{\\sum_{j\\in J_i}p(j\\mid B_i)}{\\sum_{j\\in J_i}p(j\\mid h_i,r_i)} .
+c_i = \log \frac{\sum_{j\in J_i}p(j\mid B_i)}{\sum_{j\in J_i}p(j\mid h_i,r_i)} .
 $$
 
 Here $B_i$ denotes the range band, $h_i$ the neighborhood descriptor and $r_i$ the measured range. A positive value means the neighborhood model gives the retrieved entries less support than the range prior does. If both neighborhoods are empty, the model falls back to the prior and $c_i=0$.
@@ -45,6 +45,6 @@ The distance-based detector missed both boxed obstacles. The complete detector r
 
 ### Evaluation
 
-On the STU hidden test set, training on normal LiDAR examples yielded **23.77% AP** and **8.37% FPR at 95% recall**. LIDO obtained 14.99% and 34.29%, respectively. The hidden-test scores are reported here separately from the manuscript. The neighborhood swap above uses the validation split.
+On the STU hidden test set, training on normal LiDAR examples yielded **23.77% AP** and **8.37% FPR at 95% recall**. LIDO obtained 14.99% and 34.29%, respectively. The hidden-test result was recorded separately from the manuscript.
 
 *Figures and method adapted from our SERVE manuscript, Figs. 1, 4 and 5, Table 4 and the neighborhood swap analysis. Sensor data from Spotting the Unexpected (Nekrasov et al., 2025).*
