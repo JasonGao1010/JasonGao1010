@@ -1,10 +1,10 @@
 ## SERVE
 
-A distance score misses both road obstacles. Why does LiDAR context reveal just one?
+Can a LiDAR detector learn to spot unfamiliar road obstacles from normal driving scenes alone?
 
-[![Two STU scans with obstacles outlined in blue. SERVE recovers the left obstacle and misses the right one.](https://raw.githubusercontent.com/JasonGao1010/SERVE/main/assets/miss.png)](https://github.com/JasonGao1010/SERVE/blob/main/results.md#a-recovered-obstacle-and-a-miss)
+[![SERVE learns a bank of normal LiDAR returns and checks the retrieved matches against the surrounding scene.](https://raw.githubusercontent.com/JasonGao1010/SERVE/main/assets/method.png)](https://raw.githubusercontent.com/JasonGao1010/SERVE/main/assets/method.png)
 
-[Repository](https://github.com/JasonGao1010/SERVE)　·　[Method figure](https://github.com/JasonGao1010/SERVE/blob/main/assets/method.png)　·　[Trace one prediction](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)
+[Repository](https://github.com/JasonGao1010/SERVE)　·　[Trace one prediction](https://github.com/JasonGao1010/JasonGao1010/blob/main/SERVE.md)　·　[Results and ablations](https://github.com/JasonGao1010/SERVE/blob/main/results.md)
 
 ## Stress-Transfer
 
